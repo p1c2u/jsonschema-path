@@ -122,6 +122,7 @@ class SchemaAccessor(LookupAccessor):
             "Use SchemaPath.base_uri to access the base URI and "
             "SchemaPath.resolve() to resolve paths.",
             DeprecationWarning,
+            stacklevel=2,
         )
         return self._path_resolver.resolver
 

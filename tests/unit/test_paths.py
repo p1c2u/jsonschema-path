@@ -65,8 +65,10 @@ class TestSchemaPathFromDict:
         schema = mock.sentinel.schema
         spec_url = "mock.sentinel.spec_url"
 
-        with pytest.warns(DeprecationWarning):
+        with pytest.warns(DeprecationWarning) as record:
             sp = SchemaPath.from_dict(schema, spec_url=spec_url)
+
+        assert record[0].filename == __file__
 
         assert_sp(sp, schema, base_uri=spec_url)
 
@@ -74,8 +76,10 @@ class TestSchemaPathFromDict:
         schema = mock.sentinel.schema
         handlers = mock.sentinel.handlers
 
-        with pytest.warns(DeprecationWarning):
+        with pytest.warns(DeprecationWarning) as record:
             sp = SchemaPath.from_dict(schema, ref_resolver_handlers=handlers)
+
+        assert record[0].filename == __file__
 
         assert_sp(sp, schema, handlers=handlers)
 
@@ -119,11 +123,13 @@ class TestSchemaPathFromFile:
         schema_file_obj = cast(Any, schema_file_path.open())
         spec_url = "mock.sentinel.spec_url"
 
-        with pytest.warns(DeprecationWarning):
+        with pytest.warns(DeprecationWarning) as record:
             sp = SchemaPath.from_file(  # type: ignore[arg-type]
                 schema_file_obj,
                 spec_url=spec_url,
             )
+
+        assert record[0].filename == __file__
 
         assert_sp(sp, schema, base_uri=spec_url)
 
