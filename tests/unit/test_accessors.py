@@ -12,6 +12,16 @@ from jsonschema_path.nodes import SchemaNode
 from jsonschema_path.retrievers import SchemaRetriever
 
 
+class TestSchemaAccessorResolver:
+    def test_deprecation_warning_points_at_caller(self):
+        accessor = SchemaAccessor.from_schema({"type": "integer"})
+
+        with pytest.warns(DeprecationWarning) as record:
+            accessor.resolver
+
+        assert record[0].filename == __file__
+
+
 class TestSchemaAccessorOpen:
     def test_dereferences_once(self):
         retrieve = Mock(return_value={"value": "tested"})

@@ -112,6 +112,7 @@ class SchemaPath(AccessorPath[SchemaNode, SchemaKey, SchemaValue]):
             warnings.warn(
                 "spec_url parameter is deprecated. " "Use base_uri instead.",
                 DeprecationWarning,
+                stacklevel=2,
             )
             base_uri = spec_url
         if ref_resolver_handlers is not None:
@@ -119,6 +120,7 @@ class SchemaPath(AccessorPath[SchemaNode, SchemaKey, SchemaValue]):
                 "ref_resolver_handlers parameter is deprecated. "
                 "Use handlers instead.",
                 DeprecationWarning,
+                stacklevel=2,
             )
             handlers = ref_resolver_handlers
 
@@ -168,12 +170,18 @@ class SchemaPath(AccessorPath[SchemaNode, SchemaKey, SchemaValue]):
         spec_url: str | None = None,
         resolved_cache_maxsize: int = 0,
     ) -> TSchemaPath:
+        if spec_url is not None:
+            warnings.warn(
+                "spec_url parameter is deprecated. " "Use base_uri instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            base_uri = spec_url
         reader = FileReader(fileobj)
         data, _ = reader.read()
         return cls.from_dict(
             data,
             base_uri=base_uri,
-            spec_url=spec_url,
             resolved_cache_maxsize=resolved_cache_maxsize,
         )
 
